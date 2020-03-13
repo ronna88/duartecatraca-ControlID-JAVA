@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<table border="1">
+		<tr>
+			<th>Empresas</th>
+		</tr>
+		<tr th:each="empresa : ${empresas}">
+			<td th:text="${empresa}">
+			</td>
+		</tr>
+	</table>
+</body>
+</html>

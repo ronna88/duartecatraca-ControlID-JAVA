@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html 
+	xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layout}" th:with="link=@{/auth/home}">
+   
+    <body>
+    	<div layout:fragment="content">
+        <!-- Cabeçalho -->
+        <script type="text/javascript"> 
+       		function genPDF() {
+       		  	
+       			html2canvas(document.getElementById("cardBodyHome"), {
+       				
+       				onrendered: function (canvas) {
+       					var img = canvas.toDataURL("image/png");
+       					var doc = new jsPDF('l', 'mm', [297, 297]);
+       	       			doc.addImage(img, 'JPEG', 20,20);
+       	       			doc.save('Relatório.pdf');	
+       				}
+       			});
+       		}
+    	</script>
+              
+	        <div id="cardGeral">
+	            <form method="post" th:action="@{/auth/analitico}">
+	                <label for="inicio">Data Inicial: </label>
+	                <input type="date" id="inicio" name="inicialAnalitico"/>
+	
+	                <label for="inicio">Data Final: </label>
+	                <input type="date" id="final" name="finalAnalitico"/>
+	
+	                <input type="submit" value="Gerar Relatório"/>
+	            </form>
+	        </div>
+	
+	        <br/><br/><br/>
+	
+	        <div id="cardQtd">
+	            <div id="cardTitulo">
+	                <div id="divcartTit">
+	                	<span>Quantitativo de Funcionários  |  </span>
+	                    <span th:text="${hoje}"></span>
+	                </div>
+	                <div id="divcartTit">
+	                    <input type="button" th:onclick="'location.href=\'' + @{/auth/analitico/hoje} + '\';'" value="Exportar Analítico do Dia"/>
+	                </div>
+	            </div>
+	            
+	            <br/>
+	
+	            <div id="cardBodyHome">
+	                <table id="tabelaQtd">
+	                    <thead>
+	                        <th>Empresa</th><th>Entradas</th><th>Saídas</th><th>Canteiro de Obra</th>
+	                    </thead>
+	                    
+	                    <tbody>
+	                    	<tr th:if="${map} != null" th:each="entry : ${map}">
+	                        	<td id="tdEmpresa">
+	                        		<a th:href="@{|/auth/empresa/${entry.key}|}" th:text="${entry.key}">
+	                        		</a>
+	                        	</td>
+	                        	<td th:each="value : ${entry.value}" th:text="${value}">
+	                        	</td>
+	                    	</tr>
+						</tbody>
+	                </table>
+	            </div>
+	        </div>
+	        <br/>
+	        
+			<div id="cardGeral">
+				<h4>Relatório diário de Obra</h4>
+	            <form method="post" th:action="@{/auth/sintetico}">
+	                <label for="inicio">Data Inicial: </label>
+	                <input type="date" id="inicialSintetico" name="inicialSintetico"/>
+	
+	                <label for="inicio">Data Final: </label>
+	                <input type="date" id="finalSintetico" name="finalSintetico"/>
+	
+	                <input type="submit" value="Gerar Relatório"/>
+	            </form>
+	        </div>
+	       
+	        <br/>
+		
+		<script th:src="@{/js/jquery.tabletoCSV.js}" type="text/javascript" charset="iso-8859-1"></script>
+        <script>
+        	function genEXCEL() {
+        		setTimeout(function(){
+                    $("#tabelaQtd").tableToCSV();
+			            //window.close();
+                }, 3000);
+        	}
+        </script>
+		<!--  Final -->
+		</div>
+    </body>
+</html>

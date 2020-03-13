@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html 
+	xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layout}">
+   
+    <body>
+    	<div layout:fragment="content">
+        
+        
+	        <div id="cardGeral">
+	            <h3>Cadastro de Usuário</h3>
+	        </div>
+	
+	        <br/><br/>
+	        
+	        <div th:if="${msg != null}" id="msgSuccess">
+	        	<span th:text="${msg}"></span>
+	        </div>
+			
+			<br/>
+	        
+	        <div id="cardQtd">
+	            <br/>
+	            <form method="post" th:object="${user}" th:action="${!editMode} ? @{/auth/usuario/save} : @{/auth/usuario/edit} ">
+	            
+	            	<input type="hidden" th:field="*{id}" />
+	            	
+	                <label for="username">Nome de usuário: &nbsp;&nbsp;</label>
+	                <input type="text" name="username" placeholder="Usuário..." th:field="*{usuario}"/><br/>
+	                <div th:if="${#fields.hasErrors('usuario')}" id="msgError">
+	                	<span th:errors="*{usuario}"></span>
+	                </div>
+	
+	                <label for="name">Nome Completo: &nbsp;&nbsp;&nbsp;</label>
+	                <input type="text" name="name" placeholder="Nome Completo..." th:field="*{nome}"/><br/>
+					<div th:if="${#fields.hasErrors('nome')}" id="msgError">
+	                	<span th:errors="*{nome}"></span>
+	                </div>
+	
+	                <label for="email">Email: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
+	                <input type="text" name="email" placeholder="Email..." th:field="*{email}"/><br/>
+	                <div th:if="${#fields.hasErrors('email')}" id="msgError">
+	                	<span th:errors="*{email}"></span>
+	                </div>
+	                
+	                <label for="password">Senha: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
+	                <input type="password" name="password" placeholder="Senha..." th:field="*{senha}"/><br/>
+	                <div th:if="${#fields.hasErrors('senha')}" id="msgError">
+	                	<span th:errors="*{senha}"></span>
+	                </div>
+	                
+	                <div>
+	                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	                    &nbsp;&nbsp;&nbsp;&nbsp;
+	                    
+	                    <input type="submit" th:value="${!editMode} ? 'Cadastrar' : 'Alterar'" />
+	                    <input type="button" value="Voltar"/>
+	                </div>
+	            </form>
+	            
+	        </div>
+        
+        </div>
+
+        
+    </body>
+</html>

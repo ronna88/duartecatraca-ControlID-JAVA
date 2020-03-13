@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html 
+	xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layout}" th:with="link=@{/auth/home}">
+   
+    <body>
+    	<div layout:fragment="content">
+        <!-- Cabeçalho -->
+
+			<div id="cardGeral">
+            	<h3 th:text="${empresa}"></h3>
+            	<input type="button" onclick="" value="Exportar PDF"/>
+            	<input type="button" onclick="" value="Exportar Excel"/>
+        	</div>
+			
+			<br/><br/><br/>
+			
+	        <div id="cardQtd">
+	        	<div id="divVoltar">
+					<input type="button" value="Voltar" th:onclick="'location.href=\'' + @{/auth/home} + '\';'" />  
+				</div>          
+	            <div id="cardBody">
+	                <table id="tabelaQtd">
+	                    <tr>
+	                        <th>Função</th><th>Entradas</th><th>Saídas</th><th>Canteiro de Obra</th>
+	                    </tr>
+	                    
+	                    <tr th:if="${map} != null" th:each="entry : ${map}">
+	                    	<td th:text="${entry.key}">
+	                    	</td>
+	                    	<div th:each="value : ${entry.value}">
+	                    		<td th:text="${value}">
+	                    		</td>
+	                    	</div>
+	                    	
+	                    </tr>
+	                    
+	                </table>
+	            </div> 
+	        </div>
+
+        <!--  Final -->
+		</div>
+    </body>
+</html>

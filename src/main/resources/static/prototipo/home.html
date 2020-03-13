@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html 
+	xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layout}" th:with="link=@{/auth/home}>
+   
+    <body>
+    	<div layout:fragment="content">
+        <!-- Cabeçalho -->
+              
+	        <div id="cardGeral">
+	            <form method="post" action="">
+	                <label for="inicio">Data Inicial: </label>
+	                <input type="date" id="inicio" name="inicio"/>
+	
+	                <label for="inicio">Data Final: </label>
+	                <input type="date" id="final" name="final"/>
+	
+	                <label for="formato">Formato: </label>
+	                <select id=formato name="formato">
+	                    <option value="pdf">PDF</option>
+	                    <option value="excel">EXCEL</option>
+	                </select>
+	
+	                <input type="submit" value="Gerar Relatório"/>
+	            </form>
+	        </div>
+	
+	        <br/><br/><br/>
+	
+	        <div id="cardQtd">
+	            <div id="cardTitulo">
+	                <div id="divcartTit">
+	                    Quantitativo de Funcionários | DATA
+	                </div>
+	                <div id="divcartTit">
+	                    <input type="button" value="Exportar PDF"/>
+	                    <input type="button" value="Exportar Excel"/>
+	                </div>
+	            </div>
+	            
+	            <br/>
+	
+	            <div id="cardBody">
+	                <table id="tabelaQtd">
+	                    <tr>
+	                        <th>Empresa</th><th>Qtd. Efetivo</th><th>Entradas</th><th>Saídas</th><th>Canteiro de Obra</th>
+	                    </tr>
+	                    <tr>
+	                        <td>TEIXEIRA DUARTE</td>
+	                        <td>3</td>
+	                        <td>6</td>
+	                        <td>3</td>
+	                        <td>2</td>
+	                    </tr>
+	
+	                    <tr>
+	                        <td>SUXBERGER</td>
+	                        <td>3</td>
+	                        <td>6</td>
+	                        <td>3</td>
+	                        <td>2</td>
+	                    </tr>
+	
+	                    <tr>
+	                        <td>CENTURIAO</td>
+	                        <td>3</td>
+	                        <td>6</td>
+	                        <td>3</td>
+	                        <td>2</td>
+	                    </tr>
+	                </table>
+	            </div>
+	
+	            <br/>
+	            <div id="divButton">
+	                <input type="button" value="Exportar PDF"/>
+	                <input type="button" value="Exportar Excel"/>
+	            </div>
+	        </div>
+		
+		<!--  Final -->
+		</div>
+    </body>
+</html>

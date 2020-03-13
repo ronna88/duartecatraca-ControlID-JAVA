@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html 
+	xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layout}" th:with="link=@{/auth/home}">
+    <body>
+    	<div layout:fragment="content">
+        <!-- Cabeçalho -->
+        <script type="text/javascript"> 
+       		function genPDF() {
+       			var element = document.getElementById("cardGeralSintetico");
+       		  	element.classList.add("cardGeralSinteticoPrint");
+       		  	
+       			html2canvas(document.getElementById("cardGeralSintetico"), {
+       				
+       				onrendered: function (canvas) {
+       					var img = canvas.toDataURL("image/png");
+       					var doc = new jsPDF('l', 'mm', [297, 297]);
+       	       			doc.addImage(img, 'JPEG', 20,20);
+       	       			doc.save('Relatório Sintético.pdf');	
+       				}
+       			});
+       		}
+    	</script>
+        
+        	<div id="cardGeral">
+        		<input type="button" value="Voltar" th:onclick="'location.href=\'' + @{/auth/home} + '\';'" />
+            	<input type="button" onclick="genPDF()" value="Exportar PDF"/>
+            	<input type="button" onclick="genEXCEL()" value="Exportar Excel"/>
+        	</div>
+              
+             <br/>
+              
+        	<div id="cardGeralSintetico">
+				<strong><span th:text="${hoje}"></span></strong>
+				<table id="tableSintetico">
+					<thead>
+						<th>Empresa / Cargo</th><th>Total</th><th>Entrada</th><!-- <th>Saída</th>  -->
+					</thead>
+					<tr>
+						<td></td>
+						<td><strong th:text="${somatorioTotal}"></strong></td>
+						<td></td>
+					</tr>
+					<div th:each="m : ${map}">
+						<tr>
+							<td align="left">
+								<strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+									<span th:text="${m.key}"></span></strong>
+							</td>
+							<td>
+								<strong><span th:text="${mapLista.get(m.key)}"></span></strong>
+							</td>
+							<td>
+							</td>
+						</tr>
+				
+						<tr th:each="val : ${m.value}">
+							<td>
+								<span th:text="${val.key}"></span>
+							</td>
+							<td>
+							</td>
+							<td th:each="v : ${val.value}">
+								<span th:text="${v}"></span>
+							</td>
+						</tr>
+					
+					</div>
+				</table>
+			</div>
+		
+		<script th:src="@{/js/jquery.tabletoCSV.js}" type="text/javascript" charset="iso-8859-1"></script>
+        <script>
+        	function genEXCEL() {
+        		setTimeout(function(){
+                    $("#tableSintetico").tableToCSV();
+			            //window.close();
+                }, 3000);
+        	}
+        </script>
+		<!--  Final -->
+		</div>
+    </body>
+</html>

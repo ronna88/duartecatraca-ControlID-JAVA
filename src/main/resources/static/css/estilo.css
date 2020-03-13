@@ -1,0 +1,167 @@
+*{
+    font-family: 'Ubuntu', sans-serif;
+}
+body{
+    text-align: center;
+    margin: 0px 0px 0px 0px;
+}
+
+div#divLogo
+{
+    padding-top: 10px;
+    height: 70px;
+}
+a
+{
+	color: black;
+	text-decoration: none;
+}
+a:hover
+{
+	color: #1e9bde;
+	text-decoration: underline;
+}
+span#auxVertical
+{
+    display: inline-block;
+    height: 100%;
+    vertical-align: middle;
+}
+
+div#divUsuarioLogado
+{
+	background-color: #7BC2E5;
+	width: 100%;
+	height: auto;
+	line-height: 40px;
+	color: #ffffff;
+}
+div#divForm
+{
+    width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+fieldset
+{
+    border: 2px solid #cccccc;
+    height: 100px;
+    padding-top: 100px;
+    padding-bottom: 80px;
+}
+
+input
+{
+    padding-left: 8px;
+    margin-bottom: 10px;
+}
+
+fieldset#fieldsetLogin
+{
+    border-top: 2px solid #1e9bde;
+    border-right: 2px solid #1e9bde;
+    border-left: 4px solid #0153b0;
+    border-bottom: 4px solid #0153b0;
+}
+
+input[type=button],
+input[type=submit]
+{
+    background-color: #1e9bde;
+    border-bottom: 3px solid #0153b0;
+    border-top: 1px solid #0153b0;
+    border-left: 1px solid #0153b0;
+    border-right: 1px solid #0153b0;
+    color: white;
+    text-transform: uppercase;
+    border-radius: 5px;
+    padding: 5px 8px;
+}
+
+input[type=button]:hover,
+input[type=submit]:hover
+{
+    background-color: #69c5ee;
+    border-color: #1e9bde;
+}
+
+div#cardGeral,
+div#cardGeralSintetico,
+div#cardQtd
+{
+    border: 2px solid #1e9bde;
+    padding-top: 10px;
+    width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 8px;
+}
+
+select
+{
+    height: 25px;
+}
+
+div#cardQtd
+{
+    padding-top: 0;
+}
+
+div#cardTitulo
+{
+    text-align: left;
+    border-radius: 8px;
+    background-color: #eeeeee;
+    height: 40px;
+    padding-top: 12px;
+    padding-left: 8px;
+    font-weight: bold;
+}
+table
+{
+    width: 100%;
+    border-spacing: 0px;
+}
+th
+{
+    text-transform: uppercase;
+    padding: 10px;
+}
+tr:nth-child(even)
+{
+    background-color: #eeeeee;
+}
+
+div#divButton
+{
+    text-align: left;
+    padding-left: 30px;
+}
+
+div#divcartTit
+{
+    float: left;
+    margin-left: 20px;
+}
+
+img#imgSux
+{
+    height: 50px;
+}
+div#divVoltar
+{
+	margin-top: 10px;
+	margin-left: 10px;
+	text-align: left;
+}
+td
+{	
+	padding-left: 15px;
+	padding-right: 15px;
+}
+td#tdEmpresa 
+{
+	text-align: left;	
+}
+

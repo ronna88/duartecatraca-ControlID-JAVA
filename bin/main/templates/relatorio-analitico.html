@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html 
+	xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layout}" th:with="link=@{/auth/home}">
+   
+    <body>
+    	<div layout:fragment="content">
+        <!-- Cabeçalho -->
+        <script type="text/javascript"> 
+       		function genPDF() {
+       		  	
+       			html2canvas(document.getElementById("cardBodyHome"), {
+       				
+       				onrendered: function (canvas) {
+       					var img = canvas.toDataURL("image/png");
+       					var doc = new jsPDF('l', 'mm', [297, 297]);
+       	       			doc.addImage(img, 'JPEG', 20,20);
+       	       			doc.save('Relatório.pdf');	
+       				}
+       			});
+       		}
+    	</script>
+
+
+			<div id="cardQtd">
+					<input type="button" value="Voltar" th:onclick="'location.href=\'' + @{/auth/home} + '\';'" /> 
+					<input type="button" onclick="genPDF()" value="Exportar PDF"/>
+	            	<input type="button" th:onclick="genEXCEL()" value="Exportar Excel"/>
+			</div><br/>
+			
+	        <div id="cardQtd">          
+	            <div id="cardBody">
+	                <table id="tabelaQtd">
+	                    <tr>
+	                        <th>Empresa</th><th>Data</th><th>Orientação</th><th>Dispositivo</th><th>Nome</th><th>Função</th>
+	                    </tr>
+						<tr th:each="log : ${logs}">
+							<!-- <div th:each="l : ${log}">  -->
+								<td th:each="l : ${log}">
+									<span th:text="${l}"></span>
+								</td>
+							<!-- </div>  -->
+						</tr>
+	                </table>
+	            </div> 
+	        </div>
+
+		<script th:src="@{/js/jquery.tabletoCSV.js}" type="text/javascript" charset="iso-8859-1"></script>
+        <script>
+        	function genEXCEL() {
+        		setTimeout(function(){
+                    $("#tabelaQtd").tableToCSV();
+			            //window.close();
+                }, 3000);
+        	}
+        </script>
+        <!--  Final -->
+		</div>
+    </body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html 
+	xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layout}">
+   
+    <body>
+    	<div layout:fragment="content">
+	        <div id="divForm">
+	            <h3>Relatório de Acessos - Catraca</h3>
+	            <br/><br/>
+	            <form method="post" th:action="@{/login}">
+	                <fieldset id="fieldsetLogin">
+	                    <legend>Login</legend>
+	                    <label for="login">Usuário:&nbsp;</label>
+	                    <input type="text" name="username" placeholder="Usuário..."/>
+	                    <br/>
+	                    <label for="password">Senha:&nbsp;&nbsp;&nbsp;&nbsp;</label>
+	                    <input type="password" name="password" placeholder="Senha..."/>
+	                    <br/>
+	                    <input type="submit" value="Entrar"/>  
+	                </fieldset>
+	                
+	                <div id="msgError" th:if="${msg != null}">
+	                	<span th:text="${msg}"></span>
+	                </div>
+	            </form>
+	        </div>
+		</div>
+    </body>
+</html>
