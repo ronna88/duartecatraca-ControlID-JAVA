@@ -40,6 +40,7 @@ dependencies {
 	testImplementation 'org.springframework.security:spring-security-test'
 	// https://mvnrepository.com/artifact/org.xhtmlrenderer/flying-saucer-core
 	//compile group: 'org.xhtmlrenderer', name: 'flying-saucer-core', version: '9.0.1'
+	compile 'com.lowagie:itext:4.2.2'
 	
 }
 

@@ -9,10 +9,16 @@
         <link rel="stylesheet" type="text/css" th:href="@{/css/estilo.css}"/>
         <script src="http://cdnjs.cloudflare.com/ajax/libs/jquery/2.0.3/jquery.min.js" type="text/javascript" charset="iso-8859-1"></script>
         
-        <script type="text/javascript" th:src="@{/js/html2canvas.min.js}"></script>
+        <!--  <script type="text/javascript" th:src="@{/js/html2canvas.min.js}"></script> -->
         
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.4.1/jspdf.min.js"></script> 
-		<!-- <script src="https://cdn.jsdelivr.net/npm/canvas2image@1.0.5/canvas2image.min.js"></script> -->    
+        <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.4.1/jspdf.min.js"></script> -->
+		<!-- <script src="https://cdn.jsdelivr.net/npm/canvas2image@1.0.5/canvas2image.min.js"></script> -->  
+		<!-- <script src="https://unpkg.com/jspdf@latest/dist/jspdf.min.js"></script>  -->
+		<!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.debug.js" integrity="sha384-NaWTHo/8YCBYJ59830LTz/P4aQZK1sS0SneOgAvhsIl3zBu8r9RevNg5lHCHAuQ/" crossorigin="anonymous"></script>
+		  -->
+		  
+		<script th:src="@{/js/print.min.js}"></script>
+		<link rel="stylesheet" type="text/css" th:href="@{/css/print.min.css}">
     </head>
 	<body>
 		<div id="divLogo">

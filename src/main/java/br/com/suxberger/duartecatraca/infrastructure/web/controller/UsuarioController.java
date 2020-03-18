@@ -1,6 +1,8 @@
 package br.com.suxberger.duartecatraca.infrastructure.web.controller;
 
 
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
@@ -20,6 +22,16 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+
+import com.itextpdf.text.Document;
+import com.itextpdf.text.DocumentException;
+import com.itextpdf.text.Element;
+import com.itextpdf.text.Font;
+import com.itextpdf.text.FontFactory;
+import com.itextpdf.text.Phrase;
+import com.itextpdf.text.pdf.PdfPCell;
+import com.itextpdf.text.pdf.PdfPTable;
+import com.itextpdf.text.pdf.PdfWriter;
 
 import br.com.suxberger.duartecatraca.application.service.UsuarioService;
 import br.com.suxberger.duartecatraca.domain.usuario.Usuario;
@@ -87,6 +99,7 @@ public class UsuarioController {
 		//Map<String, Map<String, String[]>> map = usuarioService.getListaSinteticaFuncao(inicialSintetico, finalSintetico);
 		Map<String, Map<String, String>> map = usuarioService.getListaSinteticaFuncao(inicialSintetico, finalSintetico);
 		
+		
 		Set<String> keys = map.keySet();
 		Map<String, String> mapLista = new TreeMap<String, String>();
 		int somatorioTotal = 0;
@@ -119,6 +132,45 @@ public class UsuarioController {
 		model.addAttribute("mapLista", mapLista);
 		model.addAttribute("map", map);
 		return "relatorio-sintetico";
+	}
+	
+	@GetMapping("/sintetico/pdf")
+	public ByteArrayInputStream exportPDF(@RequestParam("d1") String d1, @RequestParam("d2") String d2) {
+		Document document = new Document();
+		ByteArrayOutputStream out = new ByteArrayOutputStream();
+		
+		try {
+			PdfPTable table = new PdfPTable(3);
+            table.setWidthPercentage(60);
+            table.setWidths(new int[]{1, 3, 3});
+
+            Font headFont = FontFactory.getFont(FontFactory.HELVETICA_BOLD);
+
+            PdfPCell hcell;
+            hcell = new PdfPCell(new Phrase("Id", headFont));
+            hcell.setHorizontalAlignment(Element.ALIGN_CENTER);
+            table.addCell(hcell);
+
+            hcell = new PdfPCell(new Phrase("Name", headFont));
+            hcell.setHorizontalAlignment(Element.ALIGN_CENTER);
+            table.addCell(hcell);
+
+            hcell = new PdfPCell(new Phrase("Population", headFont));
+            hcell.setHorizontalAlignment(Element.ALIGN_CENTER);
+            table.addCell(hcell);
+            
+            PdfWriter.getInstance(document, out);
+            document.open();
+            document.add(table);
+            
+            document.close();
+            
+		}catch (DocumentException ex) {
+			System.out.println(ex);
+            //logger.error("Error occurred: {0}", ex);
+        }
+		
+		return new ByteArrayInputStream(out.toByteArray());
 	}
 	
 	
