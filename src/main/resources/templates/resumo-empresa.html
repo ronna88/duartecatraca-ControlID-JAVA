@@ -6,11 +6,49 @@
     <body>
     	<div layout:fragment="content">
         <!-- Cabeçalho -->
-
+		<script type="text/javascript"> 
+        	function genPDF() {
+       			
+       			var specialElementHandlers = {
+       					"#editor":function(element, renderer){
+       						return true;
+       					}
+       			};
+       			
+       			var doc = new jsPDF();
+       			
+       			doc.fromHTML($("#cardQtd").html(), 15,15,{
+       				"width":170,
+       				"elementHandlers":specialElementHandlers
+       			});
+       	  		doc.setFontSize(8);
+       			doc.save("teste.pdf");
+				
+       		}
+       		
+       		function pdf(){
+       			printJS({
+       				printable:'cardQtd',
+       				type:'html',
+       				honorColor: true,
+       				css: '/suxberger/css/estilo.css'
+       			});
+       			//printJS('cardGeralSintetico', 'html');
+       		}
+							
+       				//onrendered: function (canvas) {
+       					//var img = canvas.toDataURL("image/png");
+       					//var doc = new jsPDF('l', 'mm', [297, 297]);
+       	       			//doc.addImage(img, 'JPEG', 20,20);
+       	       			//doc.save('Relatório Sintético.pdf');	
+       				//}
+       			//});
+       		
+    	</script>
 			<div id="cardGeral">
             	<h3 th:text="${empresa}"></h3>
-            	<input type="button" onclick="" value="Exportar PDF"/>
-            	<input type="button" onclick="" value="Exportar Excel"/>
+            	<input type="button" onclick="pdf()" value="Exportar PDF"/>
+            	<input type="button" onclick="genEXCEL()" value="Exportar Excel"/>
         	</div>
 			
 			<br/><br/><br/>
@@ -39,6 +77,15 @@
 	            </div> 
 	        </div>
 
+		<script th:src="@{/js/jquery.tabletoCSV.js}" type="text/javascript" charset="iso-8859-1"></script>
+        <script>
+        	function genEXCEL() {
+        		setTimeout(function(){
+                    $("#tabelaQtd").tableToCSV();
+			            //window.close();
+                }, 3000);
+        	}
+        </script>
         <!--  Final -->
 		</div>
     </body>

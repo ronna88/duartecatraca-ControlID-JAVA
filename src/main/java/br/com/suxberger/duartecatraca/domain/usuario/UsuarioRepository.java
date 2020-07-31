@@ -42,7 +42,7 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Integer> {
 	
 	@Query(value = "SELECT u.cargo FROM acesso.users u\r\n" + 
 			"	JOIN acesso.configfieldsvalues cfg on u.id = cfg.idRecord\r\n" + 
-			"    WHERE FieldText = :empresa AND u.deleted = 0\r\n" + 
+			"    WHERE FieldText = :empresa \r\n" + 
 			"    GROUP BY u.cargo\r\n" + 
 			"    ORDER BY u.cargo ASC;", nativeQuery = true)
 	List<String> getTodasFuncoesDaEmpresa(@Param("empresa") String empresa);
@@ -82,6 +82,18 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Integer> {
 			"	group by u.cargo, l.info;", nativeQuery = true)
 	List<String[]> getEntradasPorFuncoes(@Param("hoje") LocalDate hoje, @Param("amanha") LocalDate amanha, @Param("empresa") String empresa, @Param("cargo") String cargo);
 	
+	@Query(value = "SELECT count(distinct(l.idUser)) qtd, u.cargo FROM acesso.logs l \r\n" + 
+			"	JOIN acesso.users u on l.idUser = u.id \r\n" +
+			"	JOIN acesso.configfieldsvalues cfg on l.idUser = cfg.idRecord \r\n" +
+			"	WHERE (time between :hoje AND :amanha) \r\n" +
+			"	AND (deviceName = 'Catraca 1' OR deviceName = 'Catraca 2' OR deviceName = 'Catraca 3' OR deviceName = 'Catraca 4') \r\n" +
+			"	AND (l.info = 'Entrada') \r\n" +
+			"	AND (cfg.FieldText = :empresa) \r\n" +
+			"	AND (u.cargo is null) \r\n" +
+			"	AND cfg.IdConfigField = 1 \r\n" + 
+			"	group by u.cargo, l.info;", nativeQuery = true)
+	List<String[]> getEntradasPorFuncoesNULL(@Param("hoje") LocalDate hoje, @Param("amanha") LocalDate amanha, @Param("empresa") String empresa);
+	
 	
 	@Query(value = "SELECT count(distinct(l.idUser)) qtd, u.cargo FROM acesso.logs l \r\n" + 
 			"	JOIN acesso.users u on l.idUser = u.id \r\n" +
@@ -94,6 +106,18 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Integer> {
 			"	AND cfg.IdConfigField = 1 \r\n" + 
 			"	group by u.cargo, l.info;", nativeQuery = true)
 	List<String[]> getSaidasPorFuncoes(@Param("hoje") LocalDate hoje, @Param("amanha") LocalDate amanha, @Param("empresa") String empresa, @Param("cargo") String cargo);
+	
+	@Query(value = "SELECT count(distinct(l.idUser)) qtd, u.cargo FROM acesso.logs l \r\n" + 
+			"	JOIN acesso.users u on l.idUser = u.id \r\n" +
+			"	JOIN acesso.configfieldsvalues cfg on l.idUser = cfg.idRecord \r\n" +
+			"	WHERE (time between :hoje AND :amanha) \r\n" +
+			"	AND (deviceName = 'Catraca 1' OR deviceName = 'Catraca 2' OR deviceName = 'Catraca 3' OR deviceName = 'Catraca 4') \r\n" +
+			"	AND (l.info = 'Saída') \r\n" +
+			"	AND (cfg.FieldText = :empresa) \r\n" +
+			"	AND (u.cargo is null) \r\n" +
+			"	AND cfg.IdConfigField = 1 \r\n" + 
+			"	group by u.cargo, l.info;", nativeQuery = true)
+	List<String[]> getSaidasPorFuncoesNULL(@Param("hoje") LocalDate hoje, @Param("amanha") LocalDate amanha, @Param("empresa") String empresa);
 	
 	
 	@Query(value = "SELECT COUNT(distinct(l.idUser)), u.cargo FROM acesso.logs l  \r\n" + 

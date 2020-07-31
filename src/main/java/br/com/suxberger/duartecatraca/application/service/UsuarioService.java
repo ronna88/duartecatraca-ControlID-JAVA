@@ -55,8 +55,33 @@ public class UsuarioService {
 		for (String cargo : listaCargos) {
 			
 			String[] array = new String[3];
+			
+			List<String[]> listaLogSaidaPorCargo;
+			
 			//Entradas
-			List<String[]> listaLogEntradaPorCargo = repository.getEntradasPorFuncoes(hoje, amanha, empresa, cargo);
+			List<String[]> listaLogEntradaPorCargo;
+			// VERIFICA SE CARGO ESTÁ EM BRANCO
+			if(cargo == null) {
+				//Entradas
+				cargo = " ";
+				listaLogEntradaPorCargo = repository.getEntradasPorFuncoesNULL(hoje, amanha, empresa);
+				if(listaLogEntradaPorCargo.isEmpty()) {
+					array[0] = "0";
+				}else {
+					listaLogEntradaPorCargo.get(0)[1] = " ";
+				}
+				
+				
+				//Saídas
+				listaLogSaidaPorCargo = repository.getSaidasPorFuncoesNULL(hoje, amanha, empresa);
+				if(listaLogSaidaPorCargo.isEmpty()) {
+					array[1] = "0";
+				}else {
+					listaLogSaidaPorCargo.get(0)[1] = " ";
+				}
+			}else {
+				listaLogEntradaPorCargo = repository.getEntradasPorFuncoes(hoje, amanha, empresa, cargo);
+			}
 			if (listaLogEntradaPorCargo.isEmpty()) {
 				array[0] = "0";
 			} else {
@@ -64,8 +89,9 @@ public class UsuarioService {
 					array[0] = logEntradaPorCargo[0];
 				}
 			}
+			
 			//Saídas
-			List<String[]> listaLogSaidaPorCargo = repository.getSaidasPorFuncoes(hoje, amanha, empresa, cargo);
+			listaLogSaidaPorCargo = repository.getSaidasPorFuncoes(hoje, amanha, empresa, cargo);
 			if (listaLogSaidaPorCargo.isEmpty()) {
 				array[1] = "0";
 			} else {
@@ -73,9 +99,8 @@ public class UsuarioService {
 					array[1] = logSaidaPorCargo[0];
 				}
 			}
-			//Monta o Map
-			//System.out.println(cargo);
 			
+			//Monta o Map
 			if (array[0].equals("0") && array[1] == "0") {
 				
 			} else {
