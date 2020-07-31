@@ -17,7 +17,8 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Integer> {
 			"    WHERE (time between :hoje AND :amanha) \r\n" + 
 			"        AND (deviceName = 'Catraca 1' OR deviceName = 'Catraca 2' OR deviceName = 'Catraca 3' OR deviceName = 'Catraca 4')\r\n" + 
 			"        AND ((l.info ='Entrada') OR (l.info = 'Saída'))\r\n" + 
-			"		 AND (cfg.FieldText = :empresa);", nativeQuery=true)
+			"		 AND (cfg.FieldText = :empresa);\r\n" +
+			"		 AND cfg.IdConfigField = 1;"	, nativeQuery=true)
 	List<String[]> getLogDoDia(@Param("hoje") LocalDate hoje, @Param("amanha") LocalDate amanha, @Param("empresa") String empresa);
 
 	
@@ -27,7 +28,8 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Integer> {
 			"    JOIN acesso.configfieldsvalues cfg on l.idUser = cfg.idRecord\r\n" + 
 			"    WHERE (time between :hoje AND :amanha) \r\n" + 
 			"        AND (deviceName = 'Catraca 1' OR deviceName = 'Catraca 2' OR deviceName = 'Catraca 3' OR deviceName = 'Catraca 4')\r\n" + 
-			"        AND ((l.info ='Entrada') OR (l.info = 'Saída'))", nativeQuery=true)
+			"        AND ((l.info ='Entrada') OR (l.info = 'Saída'))\r\n" +
+			"		 AND cfg.IdConfigField = 1;", nativeQuery=true)
 	List<String[]> getLogDoDiaGeral(@Param("hoje") LocalDate hoje, @Param("amanha") LocalDate amanha);
 	
 	
@@ -52,7 +54,8 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Integer> {
 			"	WHERE (time between :hoje AND :amanha) \r\n" + 
 			"	AND (deviceName = 'Catraca 1' OR deviceName = 'Catraca 2' OR deviceName = 'Catraca 3' OR deviceName = 'Catraca 4') \r\n" + 
 			"    AND ((l.info ='Entrada'))\r\n" + 
-			"    AND (cfg.FieldText = :empresa) group by info;", nativeQuery = true)
+			"    AND (cfg.FieldText = :empresa)\r\n " +
+			"    AND cfg.IdConfigField = 1 group by info;", nativeQuery = true)
 	String getTotalEntradasporEmpresa(@Param("hoje") LocalDate hoje, @Param("amanha") LocalDate amanha, @Param("empresa") String empresa);
 	
 	
@@ -62,7 +65,8 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Integer> {
 			"	WHERE (time between :hoje AND :amanha) \r\n" + 
 			"	AND (deviceName = 'Catraca 1' OR deviceName = 'Catraca 2' OR deviceName = 'Catraca 3' OR deviceName = 'Catraca 4') \r\n" + 
 			"    AND ((l.info ='Saída'))\r\n" + 
-			"    AND (cfg.FieldText = :empresa) group by info;", nativeQuery = true)
+			"    AND (cfg.FieldText = :empresa) "
+			+ " AND cfg.IdConfigField = 1 group by info;", nativeQuery = true)
 	String getTotalSaidasporEmpresa(@Param("hoje") LocalDate hoje, @Param("amanha") LocalDate amanha, @Param("empresa") String empresa);
 	
 	
@@ -74,6 +78,7 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Integer> {
 			"	AND (l.info = 'Entrada') \r\n" +
 			"	AND (cfg.FieldText = :empresa) \r\n" +
 			"	AND (u.cargo = :cargo) \r\n" +
+			"	AND cfg.IdConfigField = 1 \r\n" + 
 			"	group by u.cargo, l.info;", nativeQuery = true)
 	List<String[]> getEntradasPorFuncoes(@Param("hoje") LocalDate hoje, @Param("amanha") LocalDate amanha, @Param("empresa") String empresa, @Param("cargo") String cargo);
 	
@@ -86,6 +91,7 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Integer> {
 			"	AND (l.info = 'Saída') \r\n" +
 			"	AND (cfg.FieldText = :empresa) \r\n" +
 			"	AND (u.cargo = :cargo) \r\n" +
+			"	AND cfg.IdConfigField = 1 \r\n" + 
 			"	group by u.cargo, l.info;", nativeQuery = true)
 	List<String[]> getSaidasPorFuncoes(@Param("hoje") LocalDate hoje, @Param("amanha") LocalDate amanha, @Param("empresa") String empresa, @Param("cargo") String cargo);
 	
@@ -95,7 +101,7 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Integer> {
 			"			JOIN acesso.configfieldsvalues cfg on l.idUser = cfg.idRecord \r\n" + 
 			"			WHERE (time between :hoje AND :amanha) \r\n" + 
 			"			AND (deviceName = 'Catraca 1' OR deviceName = 'Catraca 2' OR deviceName = 'Catraca 3' OR deviceName = 'Catraca 4') \r\n" + 
-			"			AND (l.info = 'Entrada') AND (cfg.FieldText = :empresa) group by u.cargo order by cargo ASC;", nativeQuery = true)
+			"			AND (l.info = 'Entrada') AND (cfg.FieldText = :empresa) AND cfg.IdConfigField = 1 group by u.cargo order by cargo ASC;", nativeQuery = true)
 	List<String[]> getListaSinteticaFuncaoEntradas(@Param("hoje") String hoje, @Param("amanha") String amanha, @Param("empresa") String empresa);
 
 	
@@ -106,6 +112,7 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Integer> {
 			"    and (cfg.FieldText = :empresa)\r\n" + 
 			"    and (l.info = 'Entrada' OR l.info = 'Saída')\r\n" + 
 			"    and (deviceName = 'Catraca 1' or deviceName = 'Catraca 2' or deviceName = 'Catraca 3' or deviceName = 'Catraca 4')\r\n" + 
+			"	AND cfg.IdConfigField = 1 \r\n" + 
 			"    group by l.info order by FieldText, l.info ASC;", nativeQuery = true)
 	List<String[]> getLogTotalPorEmpresa(@Param("hoje") String hoje, @Param("amanha") String amanha, @Param("empresa") String empresa);
 
